@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>KeyMaker Studio Pro v9.1 — Full Edition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/STLExporter.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/SVGLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+
+    <style>
+        :root { --bg: #000; --panel: #111; --accent: #3b82f6; --neg: #ff0000; --border: #222; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: 'Inter', sans-serif; background: var(--bg); color: #fff; overflow: hidden; }
+        #app { display: flex; height: 100vh; }
+        #sidebar { width: 480px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 15px; overflow-y: auto; }
+        .card { background: #080808; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid var(--border); }
+        h2 { font-size: 0.65rem; text-transform: uppercase; color: var(--accent); margin: 0 0 12px 0; border-left: 3px solid var(--accent); padding-left: 8px; letter-spacing: 1px; }
+        .label-row { display: flex; justify-content: space-between; font-size: 0.65rem; color: #777; margin-bottom: 2px; }
+        .val-mm { color: #fff; font-weight: bold; font-family: monospace; font-size: 0.7rem; }
+        input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; appearance: none; background: #222; margin-bottom: 12px; border-radius: 2px; }
+        input[type="text"], select { width: 100%; background: #000; border: 1px solid #333; color: #fff; padding: 8px; border-radius: 5px; box-sizing: border-box; margin-bottom: 8px; font-size: 0.8rem; }
+        .btn-gen { width: 100%; padding: 18px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 900; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-del { background: #220000; color: #ff4444; border: 1px solid #440000; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.6rem; float: right; margin-top: -5px; }
+        #viewer-container { flex: 1; position: relative; background: #000; }
+        #loader { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; z-index: 1000; color: var(--accent); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="loader">FINALISATION DU STUDIO...</div>
+
+<div id="app">
+    <div id="sidebar">
+        <h1 style="font-size: 0.85rem; color: var(--accent); text-align: center; margin-bottom: 20px; letter-spacing: 4px;">KEYMAKER MASTER v9.1</h1>
+        
+        <div class="card">
+            <h2>📐 1. Socle & Bordure</h2>
+            <select id="shape_type" onchange="up()">
+                <option value="rect">Rectangle Arrondi</option>
+                <option value="circle">Cercle / Oval</option>
+                <option value="heart">Cœur</option>
+                <option value="star">Étoile</option>
+                <option value="shield">Écusson</option>
+                <option value="hex">Hexagone</option>
+            </select>
+            <div class="label-row"><span>X / Y / Épais. Z</span><span class="val-mm" id="v-base"></span></div>
+            <input type="range" id="w" min="30" max="120" value="65" oninput="up()">
+            <input type="range" id="h" min="20" max="85" value="35" oninput="up()">
+            <input type="range" id="th" min="1" max="15" step="0.5" value="4" oninput="up()">
+
+            <div style="border-top: 1px solid #222; margin-top:10px; padding-top:10px;">
+                <div class="label-row"><span>Bordure: Largeur / Z / Offset</span><span class="val-mm" id="v-bord"></span></div>
+                <input type="range" id="fw" min="0" max="10" step="0.2" value="2" oninput="up()">
+                <input type="range" id="fh" min="0" max="8" step="0.1" value="1.5" oninput="up()">
+                <input type="range" id="fo" min="-15" max="15" step="0.5" value="0" oninput="up()">
+            </div>
+
+            <div style="border-top: 1px solid #222; margin-top:10px; padding-top:10px;">
+                <div class="label-row"><span>Trou Diam. / X / Y</span><span class="val-mm" id="v-trou"></span></div>
+                <input type="range" id="td" min="1" max="15" step="0.5" value="5" oninput="up()">
+                <input type="range" id="tx" min="-70" max="70" value="-26" oninput="up()">
+                <input type="range" id="ty" min="-50" max="50" value="0" oninput="up()">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔤 2. Texte Ligne 1</h2>
+            <input type="text" id="t1" value="NAME" oninput="up()">
+            <div class="label-row"><span>X / Y / Taille / Z / Rot</span></div>
+            <input type="range" id="t1x" min="-60" max="60" value="0" oninput="up()">
+            <input type="range" id="t1y" min="-40" max="40" value="12" oninput="up()">
+            <input type="range" id="t1s" min="2" max="35" value="10" oninput="up()">
+            <input type="range" id="t1d" min="-5" max="10" step="0.1" value="1.5" oninput="up()">
+            <input type="range" id="t1r" min="-180" max="180" value="0" oninput="up()">
+        </div>
+
+        <div class="card">
+            <h2>🔤 3. Texte Ligne 2</h2>
+            <input type="text" id="t2" value="PRO" oninput="up()">
+            <div class="label-row"><span>X / Y / Taille / Z / Rot</span></div>
+            <input type="range" id="t2x" min="-60" max="60" value="0" oninput="up()">
+            <input type="range" id="t2y" min="-40" max="40" value="0" oninput="up()">
+            <input type="range" id="t2s" min="2" max="35" value="7" oninput="up()">
+            <input type="range" id="t2d" min="-5" max="10" step="0.1" value="1.2" oninput="up()">
+            <input type="range" id="t2r" min="-180" max="180" value="0" oninput="up()">
+        </div>
+
+        <div class="card">
+            <h2>🔤 4. Texte Ligne 3</h2>
+            <input type="text" id="t3" value="" placeholder="Ligne 3..." oninput="up()">
+            <div class="label-row"><span>X / Y / Taille / Z / Rot</span></div>
+            <input type="range" id="t3x" min="-60" max="60" value="0" oninput="up()">
+            <input type="range" id="t3y" min="-40" max="40" value="-12" oninput="up()">
+            <input type="range" id="t3s" min="2" max="35" value="6" oninput="up()">
+            <input type="range" id="t3d" min="-5" max="10" step="0.1" value="1.0" oninput="up()">
+            <input type="range" id="t3r" min="-180" max="180" value="0" oninput="up()">
+        </div>
+
+        <div class="card">
+            <button class="btn-del" onclick="delSVG()">SUPPRIMER</button>
+            <h2>🖼️ 5. Logo SVG</h2>
+            <input type="file" id="sIn" accept=".svg" onchange="lS(event)">
+            <div class="label-row"><span>Échelle / X / Y / Z / Rot</span></div>
+            <input type="range" id="ss" min="0.01" max="2" step="0.01" value="0.1" oninput="up()">
+            <input type="range" id="sx" min="-100" max="100" value="0" oninput="up()">
+            <input type="range" id="sy" min="-100" max="100" value="0" oninput="up()">
+            <input type="range" id="sd" min="-5" max="12" step="0.1" value="1.0" oninput="up()">
+            <input type="range" id="sr" min="-180" max="180" value="0" oninput="up()">
+        </div>
+
+        <button class="btn-gen" onclick="exportSTL()">📦 EXPORTER LE STL</button>
+    </div>
+    <div id="viewer-container"><div id="viewer" style="width:100%; height:100%;"></div></div>
+</div>
+
+<div id="qrcode-hidden" style="display:none"></div>
+
+<script>
+    let scene, camera, renderer, controls, mainGroup, font, svgPaths = null;
+
+    opentype.load('https://cdn.jsdelivr.net/npm/roboto-fontface@0.10.0/fonts/roboto/Roboto-Bold.woff', (err, f) => {
+        font = f; document.getElementById('loader').style.display = 'none'; init();
+    });
+
+    function init() {
+        const c = document.getElementById('viewer');
+        scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
+        camera = new THREE.PerspectiveCamera(40, c.clientWidth / c.clientHeight, 1, 1000);
+        camera.position.set(100, 100, 120);
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(c.clientWidth, c.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        c.appendChild(renderer.domElement);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+        const l = new THREE.DirectionalLight(0xffffff, 1.2); l.position.set(50, 100, 50); scene.add(l);
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        mainGroup = new THREE.Group(); scene.add(mainGroup);
+        up(); animate();
+    }
+
+    function getS(type, w, h) {
+        const s = new THREE.Shape(); const rx = w/2, ry = h/2;
+        switch(type) {
+            case 'rect': const r=5; s.moveTo(-rx+r,-ry); s.lineTo(rx-r,-ry); s.quadraticCurveTo(rx,-ry,rx,-ry+r); s.lineTo(rx,ry-r); s.quadraticCurveTo(rx,ry,rx-r,ry); s.lineTo(-rx+r,ry); s.quadraticCurveTo(-rx,ry,-rx,ry-r); s.lineTo(-rx,-ry+r); s.quadraticCurveTo(-rx,-ry,-rx+r,-ry); break;
+            case 'circle': s.absellipse(0,0,rx,ry,0,Math.PI*2,false,0); break;
+            case 'heart': s.moveTo(0,ry/2); s.bezierCurveTo(rx,ry,rx*1.5,-ry/2,0,-ry); s.bezierCurveTo(-rx*1.5,-ry/2,-rx,ry,0,ry/2); break;
+            case 'star': const pts=5; for(let i=0;i<pts*2;i++){ let rad=(i%2===0)?rx:rx/2; let a=(i/(pts*2))*Math.PI*2-Math.PI/2; s.lineTo(Math.cos(a)*rad, Math.sin(a)*rad*(ry/rx)); } s.closePath(); break;
+            case 'shield': s.moveTo(-rx,ry); s.lineTo(rx,ry); s.lineTo(rx,-ry/4); s.quadraticCurveTo(rx,-ry,0,-ry*1.5); s.quadraticCurveTo(-rx,-ry,-rx,-ry/4); s.closePath(); break;
+            case 'hex': for(let i=0;i<6;i++){ let a=(i/6)*Math.PI*2-Math.PI/2; s.lineTo(Math.cos(a)*rx, Math.sin(a)*ry); } s.closePath(); break;
+        }
+        return s;
+    }
+
+    function addT(id, baseT) {
+        const txt = document.getElementById(id).value, d = parseFloat(document.getElementById(id+'d').value), x = parseFloat(document.getElementById(id+'x').value), y = parseFloat(document.getElementById(id+'y').value), size = parseFloat(document.getElementById(id+'s').value), rot = parseFloat(document.getElementById(id+'r').value) * (Math.PI/180);
+        if(!txt || !font || d === 0) return;
+        const p = font.getPath(txt, 0, 0, size); const sP = new THREE.ShapePath();
+        p.commands.forEach(c => { if(c.type=='M') sP.moveTo(c.x, c.y); else if(c.type=='L') sP.lineTo(c.x, c.y); else if(c.type=='Q') sP.quadraticCurveTo(c.x1,c.y1,c.x,c.y); else if(c.type=='C') sP.bezierCurveTo(c.x1,c.y1,c.x2,c.y2,c.x,c.y); });
+        const absD = Math.abs(d); const g = new THREE.ExtrudeGeometry(sP.toShapes(true), {depth: absD, bevelEnabled: false}); g.center();
+        const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: d<0?0xff0000:0x3b82f6, transparent: d<0, opacity: d<0?0.6:1}));
+        m.rotation.x = Math.PI; m.rotation.z = -rot; m.position.set(x, y, d<0 ? baseT : baseT + absD/2); mainGroup.add(m);
+    }
+
+    function up() {
+        if(!mainGroup) return; mainGroup.clear();
+        const W = parseFloat(document.getElementById('w').value), H = parseFloat(document.getElementById('h').value), T = parseFloat(document.getElementById('th').value);
+        const FW = parseFloat(document.getElementById('fw').value), FH = parseFloat(document.getElementById('fh').value), FO = parseFloat(document.getElementById('fo').value);
+        
+        // Labels
+        document.getElementById('v-base').innerText = `${W}x${H}x${T}mm`;
+        document.getElementById('v-bord').innerText = `${FW}|${FH}|${FO}mm`;
+        document.getElementById('v-trou').innerText = `${document.getElementById('td').value}mm`;
+
+        // Socle & Trou
+        const sType = document.getElementById('shape_type').value; const shape = getS(sType, W, H);
+        const hRad = parseFloat(document.getElementById('td').value) / 2, hX = parseFloat(document.getElementById('tx').value), hY = parseFloat(document.getElementById('ty').value);
+        const hole = new THREE.Path(); hole.absarc(hX, hY, hRad, 0, Math.PI*2, true); shape.holes.push(hole);
+        mainGroup.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, {depth: T, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.4}), new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.3, transparent: true, opacity: 0.9})));
+
+        // Bordure
+        if(FH > 0) {
+            const outS = getS(sType, W + FO*2, H + FO*2); outS.holes.push(getS(sType, W + FO*2 - FW*2, H + FO*2 - FW*2));
+            const fM = new THREE.Mesh(new THREE.ExtrudeGeometry(outS, {depth: FH, bevelEnabled: false}), new THREE.MeshStandardMaterial({color: 0x3b82f6}));
+            fM.position.z = T; mainGroup.add(fM);
+        }
+
+        addT('t1', T); addT('t2', T); addT('t3', T);
+
+        if(svgPaths) {
+            const s = parseFloat(document.getElementById('ss').value), sd = parseFloat(document.getElementById('sd').value), sx = parseFloat(document.getElementById('sx').value), sy = parseFloat(document.getElementById('sy').value), sr = parseFloat(document.getElementById('sr').value) * (Math.PI/180);
+            const svgG = new THREE.Group(); svgPaths.forEach(p => p.toShapes(true).forEach(sh => {
+                svgG.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: Math.abs(sd), bevelEnabled: false}), new THREE.MeshStandardMaterial({color: sd<0?0xff0000:0xffffff})));
+            }));
+            svgG.scale.set(s, -s, 1); svgG.rotation.z = -sr; svgG.position.set(sx, sy, T + (sd<0 ? -Math.abs(sd)/2 : Math.abs(sd)/2)); mainGroup.add(svgG);
+        }
+    }
+
+    function lS(e) { const reader = new FileReader(); reader.onload = (ev) => { svgPaths = new THREE.SVGLoader().parse(ev.target.result).paths; up(); }; reader.readAsText(e.target.files[0]); }
+    function delSVG() { svgPaths = null; up(); }
+    function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
+    function exportSTL() { const exporter = new THREE.STLExporter(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exporter.parse(mainGroup)], {type: 'application/octet-stream'})); a.download = 'KeyMaker_v9_1.stl'; a.click(); }
+</script>
+</body>
+</html>
