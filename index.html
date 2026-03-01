@@ -2,40 +2,47 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>KeyMaker Studio Pro v9.1 — Full Edition</title>
+    <title>KeyMaker Master v11.7 — Full Parameters</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/STLExporter.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/SVGLoader.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
-        :root { --bg: #000; --panel: #111; --accent: #3b82f6; --neg: #ff0000; --border: #222; }
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: 'Inter', sans-serif; background: var(--bg); color: #fff; overflow: hidden; }
+        :root { --bg: #000; --panel: #0a0a0a; --accent: #3b82f6; --text: #ffffff; --border: #333; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
         #app { display: flex; height: 100vh; }
-        #sidebar { width: 480px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 15px; overflow-y: auto; }
-        .card { background: #080808; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid var(--border); }
-        h2 { font-size: 0.65rem; text-transform: uppercase; color: var(--accent); margin: 0 0 12px 0; border-left: 3px solid var(--accent); padding-left: 8px; letter-spacing: 1px; }
-        .label-row { display: flex; justify-content: space-between; font-size: 0.65rem; color: #777; margin-bottom: 2px; }
-        .val-mm { color: #fff; font-weight: bold; font-family: monospace; font-size: 0.7rem; }
-        input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; appearance: none; background: #222; margin-bottom: 12px; border-radius: 2px; }
-        input[type="text"], select { width: 100%; background: #000; border: 1px solid #333; color: #fff; padding: 8px; border-radius: 5px; box-sizing: border-box; margin-bottom: 8px; font-size: 0.8rem; }
-        .btn-gen { width: 100%; padding: 18px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 900; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
-        .btn-del { background: #220000; color: #ff4444; border: 1px solid #440000; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.6rem; float: right; margin-top: -5px; }
+        #sidebar { width: 500px; background: var(--panel); border-right: 2px solid var(--border); display: flex; flex-direction: column; padding: 15px; overflow-y: auto; z-index: 10; }
+        .card { background: #000; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid var(--border); }
+        h2 { font-size: 0.75rem; text-transform: uppercase; color: var(--accent); margin: 0 0 12px 0; border-left: 4px solid var(--accent); padding-left: 10px; font-weight: 900; }
+        
+        .ctrl-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; margin-top: 6px; }
+        .ctrl-name { font-size: 0.62rem; color: #888; text-transform: uppercase; font-weight: 600; }
+        .num-in { background: #111; border: 1px solid #444; color: var(--accent); font-family: monospace; font-weight: 900; font-size: 0.8rem; width: 65px; text-align: right; border-radius: 4px; padding: 2px; outline: none; }
+        
+        input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; appearance: none; background: #222; margin-bottom: 10px; border-radius: 2px; }
+        input[type="text"], select, input[type="color"] { width: 100%; background: #111; border: 1px solid #444; color: #fff; padding: 8px; border-radius: 6px; box-sizing: border-box; margin-bottom: 8px; font-size: 0.8rem; }
+        
+        .f-input { font-size: 0.6rem; background: #111; border: 1px dashed #666; padding: 5px; width: 100%; color: #fff; margin-bottom: 10px; }
+        .btn-gen { width: 100%; padding: 18px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 0.9rem; }
+        .btn-del { background: #440000; color: #ff5555; border: 1px solid #880000; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 0.6rem; float: right; }
+        
         #viewer-container { flex: 1; position: relative; background: #000; }
-        #loader { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; z-index: 1000; color: var(--accent); font-weight: bold; }
+        #loader { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; z-index: 1000; color: var(--accent); font-weight: 900; }
     </style>
 </head>
 <body>
 
-<div id="loader">FINALISATION DU STUDIO...</div>
+<div id="loader">V11.7 - CHARGEMENT INTÉGRAL...</div>
 
 <div id="app">
     <div id="sidebar">
-        <h1 style="font-size: 0.85rem; color: var(--accent); text-align: center; margin-bottom: 20px; letter-spacing: 4px;">KEYMAKER MASTER v9.1</h1>
+        <h1 style="font-size: 0.9rem; color: #fff; text-align: center; margin-bottom: 20px; letter-spacing: 4px; font-weight: 900; border-bottom: 2px solid var(--accent); padding-bottom: 10px;">KEYMAKER MASTER PRO</h1>
         
         <div class="card">
-            <h2>📐 1. Socle & Bordure</h2>
+            <h2>📐 1. SOCLE & BORDURE</h2>
             <select id="shape_type" onchange="up()">
                 <option value="rect">Rectangle Arrondi</option>
                 <option value="circle">Cercle / Oval</option>
@@ -44,72 +51,102 @@
                 <option value="shield">Écusson</option>
                 <option value="hex">Hexagone</option>
             </select>
-            <div class="label-row"><span>X / Y / Épais. Z</span><span class="val-mm" id="v-base"></span></div>
-            <input type="range" id="w" min="30" max="120" value="65" oninput="up()">
-            <input type="range" id="h" min="20" max="85" value="35" oninput="up()">
-            <input type="range" id="th" min="1" max="15" step="0.5" value="4" oninput="up()">
+            <div class="ctrl-row"><span class="ctrl-name">Largeur X</span><input type="number" id="w_n" class="num-in" oninput="sync('w', this.value)"></div>
+            <input type="range" id="w" min="30" max="150" value="65" oninput="sync('w_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Hauteur Y</span><input type="number" id="h_n" class="num-in" oninput="sync('h', this.value)"></div>
+            <input type="range" id="h" min="20" max="100" value="35" oninput="sync('h_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Épaisseur Z</span><input type="number" id="th_n" class="num-in" step="0.5" oninput="sync('th', this.value)"></div>
+            <input type="range" id="th" min="1" max="15" step="0.5" value="4" oninput="sync('th_n', this.value)">
 
-            <div style="border-top: 1px solid #222; margin-top:10px; padding-top:10px;">
-                <div class="label-row"><span>Bordure: Largeur / Z / Offset</span><span class="val-mm" id="v-bord"></span></div>
-                <input type="range" id="fw" min="0" max="10" step="0.2" value="2" oninput="up()">
-                <input type="range" id="fh" min="0" max="8" step="0.1" value="1.5" oninput="up()">
-                <input type="range" id="fo" min="-15" max="15" step="0.5" value="0" oninput="up()">
+            <div style="border-top:1px solid #333; margin-top:10px; padding-top:10px;">
+                <div class="ctrl-row"><span class="ctrl-name">Bordure Largeur</span><input type="number" id="fw_n" class="num-in" step="0.1" oninput="sync('fw', this.value)"></div>
+                <input type="range" id="fw" min="0" max="10" step="0.2" value="2" oninput="sync('fw_n', this.value)">
+                <div class="ctrl-row"><span class="ctrl-name">Bordure Épaisseur Z</span><input type="number" id="fh_n" class="num-in" step="0.1" oninput="sync('fh', this.value)"></div>
+                <input type="range" id="fh" min="0" max="8" step="0.1" value="1.5" oninput="sync('fh_n', this.value)">
+                <div class="ctrl-row"><span class="ctrl-name">Bordure Offset</span><input type="number" id="fo_n" class="num-in" step="0.5" oninput="sync('fo', this.value)"></div>
+                <input type="range" id="fo" min="-15" max="15" step="0.5" value="0" oninput="sync('fo_n', this.value)">
             </div>
 
-            <div style="border-top: 1px solid #222; margin-top:10px; padding-top:10px;">
-                <div class="label-row"><span>Trou Diam. / X / Y</span><span class="val-mm" id="v-trou"></span></div>
-                <input type="range" id="td" min="1" max="15" step="0.5" value="5" oninput="up()">
-                <input type="range" id="tx" min="-70" max="70" value="-26" oninput="up()">
-                <input type="range" id="ty" min="-50" max="50" value="0" oninput="up()">
+            <div style="border-top:1px solid #333; margin-top:10px; padding-top:10px;">
+                <div class="ctrl-row"><span class="ctrl-name">Trou Diamètre</span><input type="number" id="td_n" class="num-in" step="0.5" oninput="sync('td', this.value)"></div>
+                <input type="range" id="td" min="1" max="15" step="0.5" value="5" oninput="sync('td_n', this.value)">
+                <div class="ctrl-row"><span class="ctrl-name">Trou Pos X</span><input type="number" id="tx_n" class="num-in" oninput="sync('tx', this.value)"></div>
+                <input type="range" id="tx" min="-80" max="80" value="-26" oninput="sync('tx_n', this.value)">
+                <div class="ctrl-row"><span class="ctrl-name">Trou Pos Y</span><input type="number" id="ty_n" class="num-in" oninput="sync('ty', this.value)"></div>
+                <input type="range" id="ty" min="-80" max="80" value="0" oninput="sync('ty_n', this.value)">
             </div>
         </div>
 
         <div class="card">
-            <h2>🔤 2. Texte Ligne 1</h2>
-            <input type="text" id="t1" value="NAME" oninput="up()">
-            <div class="label-row"><span>X / Y / Taille / Z / Rot</span></div>
-            <input type="range" id="t1x" min="-60" max="60" value="0" oninput="up()">
-            <input type="range" id="t1y" min="-40" max="40" value="12" oninput="up()">
-            <input type="range" id="t1s" min="2" max="35" value="10" oninput="up()">
-            <input type="range" id="t1d" min="-5" max="10" step="0.1" value="1.5" oninput="up()">
-            <input type="range" id="t1r" min="-180" max="180" value="0" oninput="up()">
+            <h2>🔤 2. LIGNE 1</h2>
+            <input type="file" class="f-input" accept=".ttf,.otf" onchange="loadLocalFont(event, 'font1')">
+            <input type="text" id="t1" value="NOM" oninput="up()">
+            <div class="ctrl-row"><span class="ctrl-name">Pos X</span><input type="number" id="t1x_n" class="num-in" oninput="sync('t1x', this.value)"></div>
+            <input type="range" id="t1x" min="-100" max="100" value="0" oninput="sync('t1x_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Pos Y</span><input type="number" id="t1y_n" class="num-in" oninput="sync('t1y', this.value)"></div>
+            <input type="range" id="t1y" min="-80" max="80" value="12" oninput="sync('t1y_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Taille</span><input type="number" id="t1s_n" class="num-in" oninput="sync('t1s', this.value)"></div>
+            <input type="range" id="t1s" min="2" max="50" value="10" oninput="sync('t1s_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Profondeur Z</span><input type="number" id="t1d_n" class="num-in" step="0.1" oninput="sync('t1d', this.value)"></div>
+            <input type="range" id="t1d" min="-5" max="10" step="0.1" value="1.5" oninput="sync('t1d_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Rotation</span><input type="number" id="t1r_n" class="num-in" oninput="sync('t1r', this.value)"></div>
+            <input type="range" id="t1r" min="-180" max="180" value="0" oninput="sync('t1r_n', this.value)">
         </div>
 
         <div class="card">
-            <h2>🔤 3. Texte Ligne 2</h2>
-            <input type="text" id="t2" value="PRO" oninput="up()">
-            <div class="label-row"><span>X / Y / Taille / Z / Rot</span></div>
-            <input type="range" id="t2x" min="-60" max="60" value="0" oninput="up()">
-            <input type="range" id="t2y" min="-40" max="40" value="0" oninput="up()">
-            <input type="range" id="t2s" min="2" max="35" value="7" oninput="up()">
-            <input type="range" id="t2d" min="-5" max="10" step="0.1" value="1.2" oninput="up()">
-            <input type="range" id="t2r" min="-180" max="180" value="0" oninput="up()">
+            <h2>🔤 3. LIGNE 2</h2>
+            <input type="file" class="f-input" accept=".ttf,.otf" onchange="loadLocalFont(event, 'font2')">
+            <input type="text" id="t2" value="PRENOM" oninput="up()">
+            <div class="ctrl-row"><span class="ctrl-name">Pos X</span><input type="number" id="t2x_n" class="num-in" oninput="sync('t2x', this.value)"></div>
+            <input type="range" id="t2x" min="-100" max="100" value="0" oninput="sync('t2x_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Pos Y</span><input type="number" id="t2y_n" class="num-in" oninput="sync('t2y', this.value)"></div>
+            <input type="range" id="t2y" min="-80" max="80" value="0" oninput="sync('t2y_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Taille</span><input type="number" id="t2s_n" class="num-in" oninput="sync('t2s', this.value)"></div>
+            <input type="range" id="t2s" min="2" max="50" value="7" oninput="sync('t2s_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Profondeur Z</span><input type="number" id="t2d_n" class="num-in" step="0.1" oninput="sync('t2d', this.value)"></div>
+            <input type="range" id="t2d" min="-5" max="10" step="0.1" value="1.2" oninput="sync('t2d_n', this.value)">
         </div>
 
         <div class="card">
-            <h2>🔤 4. Texte Ligne 3</h2>
+            <h2>🔤 4. LIGNE 3</h2>
+            <input type="file" class="f-input" accept=".ttf,.otf" onchange="loadLocalFont(event, 'font3')">
             <input type="text" id="t3" value="" placeholder="Ligne 3..." oninput="up()">
-            <div class="label-row"><span>X / Y / Taille / Z / Rot</span></div>
-            <input type="range" id="t3x" min="-60" max="60" value="0" oninput="up()">
-            <input type="range" id="t3y" min="-40" max="40" value="-12" oninput="up()">
-            <input type="range" id="t3s" min="2" max="35" value="6" oninput="up()">
-            <input type="range" id="t3d" min="-5" max="10" step="0.1" value="1.0" oninput="up()">
-            <input type="range" id="t3r" min="-180" max="180" value="0" oninput="up()">
+            <div class="ctrl-row"><span class="ctrl-name">Pos Y</span><input type="number" id="t3y_n" class="num-in" oninput="sync('t3y', this.value)"></div>
+            <input type="range" id="t3y" min="-80" max="80" value="-12" oninput="sync('t3y_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Taille</span><input type="number" id="t3s_n" class="num-in" oninput="sync('t3s', this.value)"></div>
+            <input type="range" id="t3s" min="2" max="50" value="6" oninput="sync('t3s_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Profondeur Z</span><input type="number" id="t3d_n" class="num-in" step="0.1" oninput="sync('t3d', this.value)"></div>
+            <input type="range" id="t3d" min="-5" max="10" step="0.1" value="1.0" oninput="sync('t3d_n', this.value)">
+        </div>
+
+        <div class="card">
+            <h2>🔗 5. QR CODE</h2>
+            <input type="text" id="qrIn" value="V11" oninput="up()">
+            <input type="color" id="qrCol" value="#3b82f6" oninput="up()">
+            <div class="ctrl-row"><span class="ctrl-name">Taille</span><input type="number" id="qrs_n" class="num-in" oninput="sync('qrs', this.value)"></div>
+            <input type="range" id="qrs" min="5" max="50" value="15" oninput="sync('qrs_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Profondeur Z</span><input type="number" id="qrd_n" class="num-in" step="0.1" oninput="sync('qrd', this.value)"></div>
+            <input type="range" id="qrd" min="-5" max="10" step="0.1" value="1.2" oninput="sync('qrd_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Pos X</span><input type="number" id="qrx_n" class="num-in" oninput="sync('qrx', this.value)"></div>
+            <input type="range" id="qrx" min="-100" max="100" value="22" oninput="sync('qrx_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Pos Y</span><input type="number" id="qry_n" class="num-in" oninput="sync('qry', this.value)"></div>
+            <input type="range" id="qry" min="-80" max="80" value="0" oninput="sync('qry_n', this.value)">
         </div>
 
         <div class="card">
             <button class="btn-del" onclick="delSVG()">SUPPRIMER</button>
-            <h2>🖼️ 5. Logo SVG</h2>
+            <h2>🖼️ 6. LOGO SVG</h2>
             <input type="file" id="sIn" accept=".svg" onchange="lS(event)">
-            <div class="label-row"><span>Échelle / X / Y / Z / Rot</span></div>
-            <input type="range" id="ss" min="0.01" max="2" step="0.01" value="0.1" oninput="up()">
-            <input type="range" id="sx" min="-100" max="100" value="0" oninput="up()">
-            <input type="range" id="sy" min="-100" max="100" value="0" oninput="up()">
-            <input type="range" id="sd" min="-5" max="12" step="0.1" value="1.0" oninput="up()">
-            <input type="range" id="sr" min="-180" max="180" value="0" oninput="up()">
+            <div class="ctrl-row"><span class="ctrl-name">Échelle</span><input type="number" id="ss_n" class="num-in" step="0.01" oninput="sync('ss', this.value)"></div>
+            <input type="range" id="ss" min="0.01" max="4" step="0.01" value="0.1" oninput="sync('ss_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Épaisseur Z</span><input type="number" id="sd_n" class="num-in" step="0.1" oninput="sync('sd', this.value)"></div>
+            <input type="range" id="sd" min="-6" max="12" step="0.1" value="1.5" oninput="sync('sd_n', this.value)">
+            <div class="ctrl-row"><span class="ctrl-name">Pos X</span><input type="number" id="sx_n" class="num-in" oninput="sync('sx', this.value)"></div>
+            <input type="range" id="sx" min="-200" max="200" value="0" oninput="sync('sx_n', this.value)">
         </div>
 
-        <button class="btn-gen" onclick="exportSTL()">📦 EXPORTER LE STL</button>
+        <button class="btn-gen" onclick="exportSTL()">📦 GÉNÉRER FICHIER .STL</button>
+        <div style="height: 50px;"></div>
     </div>
     <div id="viewer-container"><div id="viewer" style="width:100%; height:100%;"></div></div>
 </div>
@@ -117,89 +154,124 @@
 <div id="qrcode-hidden" style="display:none"></div>
 
 <script>
-    let scene, camera, renderer, controls, mainGroup, font, svgPaths = null;
+    let scene, camera, renderer, controls, mainGroup, svgPaths = null;
+    let fonts = { font1: null, font2: null, font3: null, default: null };
 
-    opentype.load('https://cdn.jsdelivr.net/npm/roboto-fontface@0.10.0/fonts/roboto/Roboto-Bold.woff', (err, f) => {
-        font = f; document.getElementById('loader').style.display = 'none'; init();
-    });
+    function sync(id, val) {
+        document.getElementById(id).value = val;
+        up();
+    }
+
+    function initInputs() {
+        document.querySelectorAll('input[type="range"]').forEach(r => {
+            const numIn = document.getElementById(r.id + '_n');
+            if(numIn) numIn.value = r.value;
+        });
+    }
+
+    window.onload = () => {
+        init();
+        initInputs();
+        opentype.load('https://cdn.jsdelivr.net/npm/roboto-fontface@0.10.0/fonts/roboto/Roboto-Bold.woff', (err, f) => {
+            if(!err) { fonts.default = f; fonts.font1=f; fonts.font2=f; fonts.font3=f; }
+            document.getElementById('loader').style.display = 'none';
+            up();
+        });
+    };
 
     function init() {
         const c = document.getElementById('viewer');
         scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
-        camera = new THREE.PerspectiveCamera(40, c.clientWidth / c.clientHeight, 1, 1000);
-        camera.position.set(100, 100, 120);
+        camera = new THREE.PerspectiveCamera(40, c.clientWidth / c.clientHeight, 1, 3000);
+        camera.position.set(120, 120, 150);
         renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(c.clientWidth, c.clientHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
         c.appendChild(renderer.domElement);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+        scene.add(new THREE.AmbientLight(0xffffff, 0.5));
         const l = new THREE.DirectionalLight(0xffffff, 1.2); l.position.set(50, 100, 50); scene.add(l);
         controls = new THREE.OrbitControls(camera, renderer.domElement);
         mainGroup = new THREE.Group(); scene.add(mainGroup);
-        up(); animate();
+        animate();
+    }
+
+    function loadLocalFont(e, k) {
+        const r = new FileReader(); r.onload = (ev) => { fonts[k] = opentype.parse(ev.target.result); up(); };
+        r.readAsArrayBuffer(e.target.files[0]);
     }
 
     function getS(type, w, h) {
         const s = new THREE.Shape(); const rx = w/2, ry = h/2;
-        switch(type) {
-            case 'rect': const r=5; s.moveTo(-rx+r,-ry); s.lineTo(rx-r,-ry); s.quadraticCurveTo(rx,-ry,rx,-ry+r); s.lineTo(rx,ry-r); s.quadraticCurveTo(rx,ry,rx-r,ry); s.lineTo(-rx+r,ry); s.quadraticCurveTo(-rx,ry,-rx,ry-r); s.lineTo(-rx,-ry+r); s.quadraticCurveTo(-rx,-ry,-rx+r,-ry); break;
-            case 'circle': s.absellipse(0,0,rx,ry,0,Math.PI*2,false,0); break;
-            case 'heart': s.moveTo(0,ry/2); s.bezierCurveTo(rx,ry,rx*1.5,-ry/2,0,-ry); s.bezierCurveTo(-rx*1.5,-ry/2,-rx,ry,0,ry/2); break;
-            case 'star': const pts=5; for(let i=0;i<pts*2;i++){ let rad=(i%2===0)?rx:rx/2; let a=(i/(pts*2))*Math.PI*2-Math.PI/2; s.lineTo(Math.cos(a)*rad, Math.sin(a)*rad*(ry/rx)); } s.closePath(); break;
-            case 'shield': s.moveTo(-rx,ry); s.lineTo(rx,ry); s.lineTo(rx,-ry/4); s.quadraticCurveTo(rx,-ry,0,-ry*1.5); s.quadraticCurveTo(-rx,-ry,-rx,-ry/4); s.closePath(); break;
-            case 'hex': for(let i=0;i<6;i++){ let a=(i/6)*Math.PI*2-Math.PI/2; s.lineTo(Math.cos(a)*rx, Math.sin(a)*ry); } s.closePath(); break;
-        }
+        if(type==='rect'){ const r=5; s.moveTo(-rx+r,-ry); s.lineTo(rx-r,-ry); s.quadraticCurveTo(rx,-ry,rx,-ry+r); s.lineTo(rx,ry-r); s.quadraticCurveTo(rx,ry,rx-r,ry); s.lineTo(-rx+r,ry); s.quadraticCurveTo(-rx,ry,-rx,ry-r); s.lineTo(-rx,-ry+r); s.quadraticCurveTo(-rx,-ry,-rx+r,-ry);
+        } else if(type==='circle'){ s.absellipse(0,0,rx,ry,0,Math.PI*2,false,0); 
+        } else if(type==='heart'){ s.moveTo(0,ry/2); s.bezierCurveTo(rx,ry,rx*1.5,-ry/2,0,-ry); s.bezierCurveTo(-rx*1.5,-ry/2,-rx,ry,0,ry/2);
+        } else if(type==='star'){ for(let i=0;i<10;i++){ let rad=(i%2===0)?rx:rx/2.5; let a=(i/10)*Math.PI*2-Math.PI/2; if(i===0)s.moveTo(Math.cos(a)*rad, Math.sin(a)*rad*(ry/rx)); else s.lineTo(Math.cos(a)*rad, Math.sin(a)*rad*(ry/rx)); } s.closePath();
+        } else if(type==='shield'){ s.moveTo(-rx,ry); s.lineTo(rx,ry); s.lineTo(rx,-ry/4); s.quadraticCurveTo(rx,-ry,0,-ry*1.5); s.quadraticCurveTo(-rx,-ry,-rx,-ry/4); s.closePath();
+        } else { for(let i=0;i<6;i++){ let a=(i/6)*Math.PI*2-Math.PI/2; if(i===0)s.moveTo(Math.cos(a)*rx, Math.sin(a)*ry); else s.lineTo(Math.cos(a)*rx, Math.sin(a)*ry); } s.closePath(); }
         return s;
     }
 
-    function addT(id, baseT) {
-        const txt = document.getElementById(id).value, d = parseFloat(document.getElementById(id+'d').value), x = parseFloat(document.getElementById(id+'x').value), y = parseFloat(document.getElementById(id+'y').value), size = parseFloat(document.getElementById(id+'s').value), rot = parseFloat(document.getElementById(id+'r').value) * (Math.PI/180);
-        if(!txt || !font || d === 0) return;
-        const p = font.getPath(txt, 0, 0, size); const sP = new THREE.ShapePath();
+    function addT(id, fK, baseT) {
+        const val = document.getElementById(id).value, d = parseFloat(document.getElementById(id+'d').value), x = parseFloat(document.getElementById(id+'x') ? document.getElementById(id+'x').value : 0), y = parseFloat(document.getElementById(id+'y').value), s = parseFloat(document.getElementById(id+'s').value), r = parseFloat(document.getElementById(id+'r') ? document.getElementById(id+'r').value : 0);
+        const f = fonts[fK] || fonts.default;
+        if(!val || !f || d === 0) return;
+        const p = f.getPath(val, 0, 0, s); const sP = new THREE.ShapePath();
         p.commands.forEach(c => { if(c.type=='M') sP.moveTo(c.x, c.y); else if(c.type=='L') sP.lineTo(c.x, c.y); else if(c.type=='Q') sP.quadraticCurveTo(c.x1,c.y1,c.x,c.y); else if(c.type=='C') sP.bezierCurveTo(c.x1,c.y1,c.x2,c.y2,c.x,c.y); });
         const absD = Math.abs(d); const g = new THREE.ExtrudeGeometry(sP.toShapes(true), {depth: absD, bevelEnabled: false}); g.center();
         const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: d<0?0xff0000:0x3b82f6, transparent: d<0, opacity: d<0?0.6:1}));
-        m.rotation.x = Math.PI; m.rotation.z = -rot; m.position.set(x, y, d<0 ? baseT : baseT + absD/2); mainGroup.add(m);
+        m.rotation.x = Math.PI; m.rotation.z = -r * (Math.PI/180);
+        m.position.set(x, y, d<0 ? baseT - absD/2 : baseT + absD/2); mainGroup.add(m);
     }
 
     function up() {
         if(!mainGroup) return; mainGroup.clear();
         const W = parseFloat(document.getElementById('w').value), H = parseFloat(document.getElementById('h').value), T = parseFloat(document.getElementById('th').value);
         const FW = parseFloat(document.getElementById('fw').value), FH = parseFloat(document.getElementById('fh').value), FO = parseFloat(document.getElementById('fo').value);
-        
-        // Labels
-        document.getElementById('v-base').innerText = `${W}x${H}x${T}mm`;
-        document.getElementById('v-bord').innerText = `${FW}|${FH}|${FO}mm`;
-        document.getElementById('v-trou').innerText = `${document.getElementById('td').value}mm`;
+        const TD = parseFloat(document.getElementById('td').value), TX = parseFloat(document.getElementById('tx').value), TY = parseFloat(document.getElementById('ty').value);
 
-        // Socle & Trou
-        const sType = document.getElementById('shape_type').value; const shape = getS(sType, W, H);
-        const hRad = parseFloat(document.getElementById('td').value) / 2, hX = parseFloat(document.getElementById('tx').value), hY = parseFloat(document.getElementById('ty').value);
-        const hole = new THREE.Path(); hole.absarc(hX, hY, hRad, 0, Math.PI*2, true); shape.holes.push(hole);
-        mainGroup.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, {depth: T, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.4}), new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.3, transparent: true, opacity: 0.9})));
+        const type = document.getElementById('shape_type').value;
+        const shape = getS(type, W, H);
+        const hole = new THREE.Path(); hole.absarc(TX, TY, TD/2, 0, Math.PI*2, true); shape.holes.push(hole);
+        mainGroup.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, {depth: T, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.4}), new THREE.MeshStandardMaterial({color: 0xffffff})));
 
-        // Bordure
         if(FH > 0) {
-            const outS = getS(sType, W + FO*2, H + FO*2); outS.holes.push(getS(sType, W + FO*2 - FW*2, H + FO*2 - FW*2));
+            const outS = getS(type, W + FO*2, H + FO*2); outS.holes.push(getS(type, W + FO*2 - FW*2, H + FO*2 - FW*2));
             const fM = new THREE.Mesh(new THREE.ExtrudeGeometry(outS, {depth: FH, bevelEnabled: false}), new THREE.MeshStandardMaterial({color: 0x3b82f6}));
             fM.position.z = T; mainGroup.add(fM);
         }
 
-        addT('t1', T); addT('t2', T); addT('t3', T);
+        addT('t1', 'font1', T); addT('t2', 'font2', T); addT('t3', 'font3', T);
+
+        const qC = document.getElementById('qrIn').value, qd = parseFloat(document.getElementById('qrd').value), qs = parseFloat(document.getElementById('qrs').value), qrX = parseFloat(document.getElementById('qrx').value), qrY = parseFloat(document.getElementById('qry').value), qrColor = document.getElementById('qrCol').value;
+        if(qC && qd !== 0) {
+            const div = document.getElementById("qrcode-hidden"); div.innerHTML = ""; new QRCode(div, { text: qC, width: 100, height: 100 });
+            setTimeout(() => {
+                const canvas = div.querySelector('canvas');
+                if(canvas) {
+                    const ctx = canvas.getContext('2d'), cells = 25, mod = qs/cells, qrG = new THREE.Group();
+                    const absD = Math.abs(qd); const mat = new THREE.MeshStandardMaterial({color: qd<0?0xff0000:qrColor, transparent: qd<0, opacity: qd<0?0.6:1});
+                    for(let r=0; r<cells; r++) { for(let c=0; c<cells; c++) { if(ctx.getImageData(c*4+2, r*4+2, 1, 1).data[0] < 128) {
+                        const m = new THREE.Mesh(new THREE.BoxGeometry(mod, mod, absD), mat);
+                        m.position.set(c*mod-qs/2, (cells-r)*mod-qs/2, 0); qrG.add(m);
+                    }}}
+                    qrG.position.set(qrX, qrY, qd<0 ? T - absD/2 : T + absD/2); mainGroup.add(qrG);
+                }
+            }, 60);
+        }
 
         if(svgPaths) {
-            const s = parseFloat(document.getElementById('ss').value), sd = parseFloat(document.getElementById('sd').value), sx = parseFloat(document.getElementById('sx').value), sy = parseFloat(document.getElementById('sy').value), sr = parseFloat(document.getElementById('sr').value) * (Math.PI/180);
+            const ss = parseFloat(document.getElementById('ss').value), sd = parseFloat(document.getElementById('sd').value), sx = parseFloat(document.getElementById('sx').value);
             const svgG = new THREE.Group(); svgPaths.forEach(p => p.toShapes(true).forEach(sh => {
-                svgG.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: Math.abs(sd), bevelEnabled: false}), new THREE.MeshStandardMaterial({color: sd<0?0xff0000:0xffffff})));
+                svgG.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: Math.abs(sd), bevelEnabled: false}), new THREE.MeshStandardMaterial({color: sd<0?0xff0000:0xffffff, transparent: sd<0, opacity: sd<0?0.6:1})));
             }));
-            svgG.scale.set(s, -s, 1); svgG.rotation.z = -sr; svgG.position.set(sx, sy, T + (sd<0 ? -Math.abs(sd)/2 : Math.abs(sd)/2)); mainGroup.add(svgG);
+            svgG.scale.set(ss, -ss, 1); svgG.position.set(sx, 0, sd<0 ? T - Math.abs(sd)/2 : T + Math.abs(sd)/2); mainGroup.add(svgG);
         }
     }
 
-    function lS(e) { const reader = new FileReader(); reader.onload = (ev) => { svgPaths = new THREE.SVGLoader().parse(ev.target.result).paths; up(); }; reader.readAsText(e.target.files[0]); }
+    function lS(e) { const r = new FileReader(); r.onload = (ev) => { svgPaths = new THREE.SVGLoader().parse(ev.target.result).paths; up(); }; r.readAsText(e.target.files[0]); }
     function delSVG() { svgPaths = null; up(); }
     function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
-    function exportSTL() { const exporter = new THREE.STLExporter(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exporter.parse(mainGroup)], {type: 'application/octet-stream'})); a.download = 'KeyMaker_v9_1.stl'; a.click(); }
+    function exportSTL() { const exporter = new THREE.STLExporter(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exporter.parse(mainGroup)], {type: 'application/octet-stream'})); a.download = 'KeyMaker_v11_7.stl'; a.click(); }
 </script>
 </body>
 </html>
